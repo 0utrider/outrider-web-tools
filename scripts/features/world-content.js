@@ -1,9 +1,18 @@
-import { MODULE_ID, I18N, MACRO_PACK, WORLD_IDS, MODULE_FOLDER_NAMES } from "../constants.js";
+import {
+  MODULE_ID,
+  I18N,
+  MACRO_PACK,
+  WORLD_IDS,
+  MODULE_FOLDER_NAMES,
+  MACRO_FOLDER,
+  JOURNAL_FOLDER,
+} from "../constants.js";
 import { featureSettings } from "../settings.js";
 import { TOOLS, TAG_KINDS } from "../tools.js";
 import { toolImg } from "../lib/launch.js";
 import {
-  getOrCreateSharedRoot,
+  adoptIntoModuleFolder,
+  getOrCreateModuleFolder,
   packsNeedPlacement,
   retireModuleFolder,
   syncModulePacks,
@@ -51,10 +60,11 @@ const OWNERSHIP_FLAG = "defaultOwnershipApplied";
 async function syncMacros() {
   const pack = game.packs.get(MACRO_PACK);
   if (!pack) throw new Error(`compendium ${MACRO_PACK} not found`);
-  // Flat layout: pack and macros sit directly in "Outrider's Mods" (no per-module subfolder).
+  // The pack sits directly in "Outrider's Mods"; world documents go in this module's subfolder.
   await syncModulePacks(MODULE_ID, { folderNames: MODULE_FOLDER_NAMES });
   await retireModuleFolder(WORLD_IDS.macroFolder, "Macro");
-  const folder = await getOrCreateSharedRoot("Macro");
+  // Also re-nests the subfolder if the shared folder was deleted.
+  const folder = await getOrCreateModuleFolder("Macro", MACRO_FOLDER);
   const flags = { [MODULE_ID]: { [OWNERSHIP_FLAG]: true } };
   for (const tool of TOOLS) {
     const source = await pack.getDocument(tool.macroId);
@@ -75,6 +85,8 @@ async function syncMacros() {
       await Macro.implementation.create(data, { keepId: true });
     }
   }
+  const ids = new Set(TOOLS.map((tool) => tool.macroId));
+  await adoptIntoModuleFolder("Macro", MACRO_FOLDER, (macro) => ids.has(macro.id));
 }
 
 /** Sidebar tab icons (core Foundry) paired with where-to-find lines. */
@@ -136,10 +148,12 @@ async function syncJournal() {
     title: { show: false },
     text: { content: journalHtml() },
   };
+  await retireModuleFolder(WORLD_IDS.journalFolder, "JournalEntry");
   const existing = game.journal.get(WORLD_IDS.journal);
   if (existing) {
-    // Journal stays where it is, unless it is still in the old per-module folder.
-    await retireModuleFolder(WORLD_IDS.journalFolder, "JournalEntry");
+    // A folder the GM chose is kept; only the top level and the shared root are moved from.
+    await adoptIntoModuleFolder("JournalEntry", JOURNAL_FOLDER, (entry) => entry.id === WORLD_IDS.journal);
+    if (game.folders.get(JOURNAL_FOLDER.id)) await getOrCreateModuleFolder("JournalEntry", JOURNAL_FOLDER);
     if (existing.name !== name) await existing.update({ name });
     if (existing.pages.has(WORLD_IDS.journalPage)) {
       await existing.updateEmbeddedDocuments("JournalEntryPage", [page]);
@@ -148,8 +162,7 @@ async function syncJournal() {
     }
     return;
   }
-  await retireModuleFolder(WORLD_IDS.journalFolder, "JournalEntry");
-  const folder = await getOrCreateSharedRoot("JournalEntry");
+  const folder = await getOrCreateModuleFolder("JournalEntry", JOURNAL_FOLDER);
   await JournalEntry.implementation.create(
     { _id: WORLD_IDS.journal, name, folder, ownership: { default: OBSERVER }, pages: [page] },
     { keepId: true },

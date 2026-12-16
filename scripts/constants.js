@@ -13,7 +13,7 @@ export const MACRO_PACK = `${MODULE_ID}.outrider-web-tools-macros`;
 
 /**
  * Fixed ids for world documents the module creates. The two folder ids are legacy
- * (v1.0.4 flattened everything into "Outrider's Mods"); kept so the sync can retire them.
+ * (per-module folders before v1.0.4); kept so the sync can retire them.
  */
 export const WORLD_IDS = {
   macroFolder: "owtFolderMacros0",
@@ -21,6 +21,10 @@ export const WORLD_IDS = {
   journal: "owtJournalTools0",
   journalPage: "owtJournalPage00",
 };
+
+/** This module's subfolders of "Outrider's Mods", one per sidebar tab. */
+export const MACRO_FOLDER = { id: "owtModsMacroFldr", name: "Web Tools" };
+export const JOURNAL_FOLDER = { id: "owtModsJrnlFldr0", name: "Web Tools" };
 
 /** Outrider module family brand color (Electric Violet Deep). Folder headers and journal accents. */
 export { BRAND_COLOR } from "./lib/outrider-mods.js";
