@@ -71,3 +71,12 @@
 .owt-journal .owt-where li i { display: inline-block; width: 1.25em; margin-right: 0.35rem; text-align: center; color: var(--owt-brand-ink); }
 .owt-journal .owt-get a { color: var(--owt-brand-ink); font-weight: 600; }
 .owt-journal .owt-footer { margin: 0.25rem 0 0; text-align: center; font-size: 0.8em; font-style: italic; opacity: 0.65; }
+
+/* Module icon on the button in Game Settings */
+i.owt-menu-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  background: url("../assets/outrider-web-tools.webp") center / contain no-repeat;
+}

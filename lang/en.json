@@ -36,6 +36,10 @@
       "GetRepo": "Source, releases and issues:",
       "Footer": "This page is rewritten when the module updates. Keep your own notes in a separate page or journal."
     },
+    "Panel": {
+      "Tools": "Tools",
+      "Open": "Open"
+    },
     "Notify": {
       "UnknownTool": "Outrider's Web Tools: unknown tool \"{id}\".",
       "PopupBlocked": "Outrider's Web Tools: the browser blocked the popup. Allow popups for this site and try again.",

@@ -7,23 +7,37 @@
 
 </div>
 
-Launches the [Pathfinder & Starfinder Tools](https://0utrider.github.io/pathfinder/), part of [Outrider's Outpost](https://0utrider.github.io/outpost/), from inside Foundry VTT (v13 to v14). Each tool opens in its own browser popup. Built for **Pathfinder 2e** and **Starfinder 2e**.
+Opens Outrider's [Pathfinder & Starfinder Tools](https://0utrider.github.io/pathfinder/) from inside Foundry VTT, for **Pathfinder 2e** and **Starfinder 2e**. Each tool gets its own browser window, so it can sit beside your game or on a second monitor. Players can open them too.
 
-## Features
+![The Ledge LOS tool open in its own window over a Foundry scene, where an orc archer stands on a cliff above an orc fighter. The tool draws the sightlines between them and suggests lesser cover for the archer.](media/web-tools-ledge-los.webp)
 
-| Tool | What it does |
-|---|---|
-| Ledge LOS | Line of sight between two creatures across a vertical ledge. |
-| Challenge Calc | Organized Play Challenge Points and low/high level range for a table. |
-| Downtime Income | Organized Play Earn Income for Pathfinder and Starfinder Society. |
+## The tools
 
-### What the module adds
+- **Ledge LOS:** works out the sightlines between a creature on a ledge and one below it, from their sizes, the ledge height and how far each stands from the edge. It suggests a cover level and leaves the ruling to the GM.
+- **Challenge Calc:** adds up Challenge Points for a Pathfinder Society table and tells you whether the group plays the low or high level range. It counts pregens too.
+- **Downtime Income:** calculates Pathfinder and Starfinder Society downtime income for each character, with a summary to paste into their Chronicles.
 
-- **Macro compendium** (*Macros*) with one launcher macro per tool.
-- **World macros and journal.** On first install and after each update, the GM's client copies the launchers into *Outrider's Mods / Web Tools* in the Macros tab and writes a *Web Tools* journal (in *Outrider's Mods / Web Tools* in the Journal tab) with a description and launch link for each tool plus a link to this repo, then opens the journal for the GM. Both default to Observer, so players can use them. Each tab's *Outrider's Mods* folder (Outrider violet, `#7000d6`) is shared by every Outrider module: world documents sit in a subfolder per module, the compendium pack sits directly in the shared folder. Macros and the journal from older versions are moved into the subfolder on update. Ownership and folder changes you make are kept; the journal page text is rewritten on update.
-- **Macro API**: `game.modules.get("outrider-web-tools").api.open("ledgeLOS")`. Tool ids: `ledgeLOS`, `challengeCalc`, `downtimeIncome`. `api.syncWorldContent()` restores the macros and journal on demand.
+The tools are web pages, so they need an internet connection. If nothing opens, allow popups for your Foundry address in your browser.
 
-Popups open at a 16:10 size scaled to your screen (up to 1440x900), centered over the Foundry window. Popups must be allowed for your Foundry site. Players need the core *Use Script Macros* permission (on for Players by default).
+## Opening a tool
+
+- **From the Macros sidebar:** the first time a GM loads the world, a macro for each tool is added under **Outrider's Mods / Web Tools**. Drag one to your hotbar to keep it close.
+- **From the journal:** the **Web Tools** journal, in the same folder of the Journal sidebar, describes each tool and has a button to open it. Its page is rewritten when the module updates, so keep your own notes elsewhere.
+- **From the Outpost Panel:** Web Tools has a page there with a button for each tool.
+
+## Outrider's Outpost
+
+[Outrider's Outpost](https://github.com/0utrider/outpost) is a separate, free module that gives every Outrider module a page in one window, the Outpost Panel. To open the Web Tools page, go to **Configure Settings**, find Outrider's Web Tools and choose **Open Settings Panel**.
+
+![The Web Tools page in the Outpost Panel, with an Open button each for Ledge LOS, Challenge Calc, and Downtime Income.](media/web-tools-outpost-panel.webp)
+
+Without Outpost, the macros and the journal keep working, and GMs see a reminder with the link when the world loads. A later update will require Outpost, so it is worth installing now.
+
+## Requirements
+
+- Foundry VTT 14. On Foundry 13, stay on [version 1.0.7](https://github.com/0utrider/outrider-web-tools/releases/tag/v1.0.7).
+- Pathfinder 2e or Starfinder 2e
+- Outrider's Outpost (recommended)
 
 ## Install
 

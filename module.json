@@ -2,7 +2,7 @@
   "id": "outrider-web-tools",
   "title": "Outrider's Web Tools",
   "description": "Launches the Pathfinder & Starfinder Tools (Ledge LOS, Challenge Calc, Downtime Income), part of Outrider's Outpost, in popup windows from Foundry VTT. Ships a launcher macro compendium and adds a tools journal to the world.",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "authors": [
     {
       "name": "David Outrider",
@@ -13,7 +13,7 @@
     }
   ],
   "compatibility": {
-    "minimum": "13",
+    "minimum": "14",
     "verified": "14"
   },
   "relationships": {
@@ -31,6 +31,14 @@
         "compatibility": {
           "minimum": "1.0.0"
         }
+      }
+    ],
+    "recommends": [
+      {
+        "id": "outrider-outpost",
+        "type": "module",
+        "manifest": "https://github.com/0utrider/outpost/releases/latest/download/module.json",
+        "reason": "Its page in the settings panel, with a button for each tool"
       }
     ]
   },
